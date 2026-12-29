@@ -32,16 +32,30 @@ section{display:none}section.on{display:block}
 select,textarea{width:100%;font:inherit;padding:.55rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .day{display:flex;height:2rem;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
 .dot{display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem}
+html {
+  min-height: 100%;
+  background: black;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+}
+
 body::before {
   content: "";
   position: fixed;
-  inset: -20px;
-  z-index: -1;
-background: url('Procrastination.gif') center / cover;
-filter: blur(5px) brightness(0.6);
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('./Procrastination.gif') center center / cover no-repeat;
+  filter: blur(5px) brightness(0.6);
 }
-body { background: transparent; }
-html { background: black; }
+
+main {
+  position: relative;
+  z-index: 1;
+}
 </style></head><body><main>
 <h1>Your personal tracker mate!!</h1>
 <nav><button data-t="time">24 hours</button><button data-t="uber">Uber</button><button data-t="money">Money</button><button data-t="debts">Debts</button></nav>
