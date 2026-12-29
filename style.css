@@ -51,4 +51,8 @@ main {
   position: relative;
   z-index: 1;
 }
+nav { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.scroll { overflow-x: auto; }
+table { width: 100%; min-width: 36rem; border-collapse: collapse; }
+th, td { text-align: left; padding: .4rem; border-bottom: 1px solid var(--line); }
 </style>

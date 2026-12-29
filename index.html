@@ -6,7 +6,9 @@
 <link rel="stylesheet" href="style.css">
 </head><body><main>
 <h1>Your personal tracker mate!!</h1>
-<nav><button data-t="time">24 hours</button><button data-t="uber">Uber</button><button data-t="money">Money</button><button data-t="debts">Debts</button></nav>
+<nav><button data-t="time">24 hours</button><button data-t="uber">Uber</button><button data-t="money">Money</button><button data-t="debts">Debts</button>
+<button data-t="jobs">Jobs</button>
+</nav>
 <section id="time">
 <label>Day<input id="tdate" type="date"></label>
 <h2>Hours in this day</h2>
@@ -53,6 +55,22 @@
 <div id="dlist"></div>
 </section>
 <p>Your entries stay in this browser only. Fuel is split between Uber and personal driving by kilometres, so it gets more accurate over a few weeks. Tax, servicing, tyres and insurance are not taken off.</p>
+<section id="jobs">
+  <h2>Job tracker</h2>
+  <form id="jf">
+    <label>Job type and name<input name="job" required></label>
+    <label>Applied date<input name="date" type="date" required></label>
+    <label>Heard back?<select name="heard"><option>No</option><option>Yes</option></select></label>
+    <label>Comments<input name="note"></label>
+    <button>Save job</button>
+  </form>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Job type and name</th><th>Applied</th><th>Heard back</th><th>Comments</th><th></th></tr></thead>
+      <tbody id="jlist"></tbody>
+    </table>
+  </div>
+</section>
 </main>
 <script src="script.js"></script>
 

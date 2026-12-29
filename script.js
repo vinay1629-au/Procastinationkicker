@@ -95,3 +95,44 @@ btn.onclick = () => {
     ...data.dues.map(x => [x.date, x.type, x.what, x.amt, x.paid])]);
 };
 document.getElementById('money').appendChild(btn);
+data.jobs = data.jobs || [];
+
+function renderJobs() {
+  $('jlist').innerHTML = data.jobs.map((j, i) => `<tr>
+    <td>${esc(j.job)}</td>
+    <td>${esc(j.date)}</td>
+    <td><select data-i="${i}" data-k="heard">
+      <option ${j.heard === 'No' ? 'selected' : ''}>No</option>
+      <option ${j.heard === 'Yes' ? 'selected' : ''}>Yes</option>
+    </select></td>
+    <td><input data-i="${i}" data-k="note" value="${esc(j.note)}"></td>
+    <td><button data-del="${i}">Delete</button></td>
+  </tr>`).join('');
+}
+
+$('jf').date.value = iso(new Date());
+
+$('jf').onsubmit = e => {
+  e.preventDefault();
+  data.jobs.unshift(Object.fromEntries(new FormData(e.target)));
+  save();
+  e.target.reset();
+  e.target.date.value = iso(new Date());
+  renderJobs();
+};
+
+$('jlist').onchange = e => {
+  const { i, k } = e.target.dataset;
+  data.jobs[i][k] = e.target.value;
+  save();
+};
+
+$('jlist').onclick = e => {
+  const i = e.target.dataset.del;
+  if (i === undefined || !confirmTap(e.target)) return;
+  data.jobs.splice(i, 1);
+  save();
+  renderJobs();
+};
+
+renderJobs();
