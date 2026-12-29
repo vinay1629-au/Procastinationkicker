@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your personal tracker mate!!</title>
+<title>Learning learning</title>
 <meta name="claude:search" content="your personal tracker mate!!">
 <style>
 :root{--bg:#eef2ef;--card:#fff;--ink:#14231d;--mute:#54665e;--line:#cdd8d2;--go:#0b7a4b;--boss:#b3261e}
@@ -32,8 +32,18 @@ section{display:none}section.on{display:block}
 select,textarea{width:100%;font:inherit;padding:.55rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .day{display:flex;height:2rem;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
 .dot{display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;
+  z-index: -1;
+background: url('procrastination.gif') center / cover;
+filter: blur(5px) brightness(0.6);
+}
+body { background: transparent; }
+html { background: black; }
 </style></head><body><main>
-<h1>My Day Boss</h1>
+<h1>Your personal tracker mate!!</h1>
 <nav><button data-t="time">24 hours</button><button data-t="uber">Uber</button><button data-t="money">Money</button><button data-t="debts">Debts</button></nav>
 <section id="time">
 <label>Day<input id="tdate" type="date"></label>
@@ -179,4 +189,6 @@ btn.onclick = () => {
     ...data.dues.map(x => [x.date, x.type, x.what, x.amt, x.paid])]);
 };
 document.getElementById('money').appendChild(btn);
-</script></body></html>
+
+</script>
+</body></html>
